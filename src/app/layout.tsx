@@ -23,7 +23,7 @@ import type { Metadata, Viewport } from "next";
 // deploy so absolute Open Graph / Twitter / canonical URLs resolve correctly.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://myspotcaffe.com";
+  "https://my-spot-caffe.vercel.app";
 
 const SITE_NAME = "My Spot Caffe";
 const SITE_TITLE = "My Spot Caffe | Coffee, Drinks & QR Code Menu";
