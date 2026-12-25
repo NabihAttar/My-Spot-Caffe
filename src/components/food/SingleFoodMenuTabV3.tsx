@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 interface DataType {
   id: number;
@@ -11,14 +11,14 @@ interface DataType {
   rightInfo: string;
 }
 
-const SingleFoodMenuTabV3 = ({ data }: { data: DataType }) => {
+const SingleFoodMenuTabV3 = ({ data, onOpen }: { data: DataType; onOpen?: () => void }) => {
   const { id, thumb, name, price, priceFull, leftInfo, rightInfo } = data;
 
   const showPrice = Number(price) > 0;
   const showPriceFull = Number(priceFull) > 0;
 
   return (
-    <li>
+    <li onClick={onOpen}>
       <div className="thumbnail">
         {/* <Image
           src={`/assets/img/food/${thumb}`}
@@ -32,7 +32,11 @@ const SingleFoodMenuTabV3 = ({ data }: { data: DataType }) => {
         <div className="top">
           <div className="title">
             <h4>
-              <Link href={`/shop-single/${id}`}>{name}</Link>
+              {onOpen ? (
+                <button type="button" className="drink-name">{name}</button>
+              ) : (
+                <Link href={`/shop-single/${id}`}>{name}</Link>
+              )}
             </h4>
           </div>
 
