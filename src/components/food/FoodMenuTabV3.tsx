@@ -1,7 +1,3 @@
-'use client';
-
-import { useState } from 'react';
-import DrinkCard from './DrinkCard';
 import SingleFoodMenuTabV3 from './SingleFoodMenuTabV3';
 
 interface DataType {
@@ -18,8 +14,6 @@ interface DataType {
 }
 
 const FoodMenuTabV3 = ({ list }: { list: DataType }) => {
-    const [drink, setDrink] = useState<DataType['tabData'][number] | null>(null);
-
     return (
         <>
             <div className="info">
@@ -29,10 +23,9 @@ const FoodMenuTabV3 = ({ list }: { list: DataType }) => {
                 </ul> */}
                 <ul className="meal-items">
                     {list.tabData.map(data =>
-                        <SingleFoodMenuTabV3 data={data} key={data.id} onOpen={() => setDrink(data)} />
+                        <SingleFoodMenuTabV3 data={data} key={data.id} />
                     )}
                 </ul>
-                {drink && <DrinkCard drink={drink} onClose={() => setDrink(null)} />}
             </div>
         </>
     );
