@@ -74,6 +74,15 @@ const FoodMenuV3 = ({ sectionClass, hasTitle }: DataType) => {
         };
     }, [fetchMenu]);
 
+    // Slide down to the drinks once the chosen tab is showing.
+    const showDrinks = (tabId: string) => {
+        window.setTimeout(() => {
+            document
+                .querySelector(`#${tabId} .meal-items`)
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 350);
+    };
+
     return (
         <div className={`food-menu-area default-padding-top ${sectionClass ?? ""}`}>
             <div className="container">
@@ -107,6 +116,7 @@ const FoodMenuV3 = ({ sectionClass, hasTitle }: DataType) => {
                                             data-bs-toggle="tab"
                                             data-bs-target={`#${tab.tabId}`}
                                             type="button"
+                                            onClick={() => showDrinks(tab.tabId)}
                                             role="tab"
                                             aria-controls={tab.tabId}
                                             aria-selected={isActive}

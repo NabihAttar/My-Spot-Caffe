@@ -12720,3 +12720,133 @@
 .menu-item .content {
   padding-left: 0 !important;
 }
+
+
+/* ---- Menu: clear price dot, drink card ---- */
+@font-face {
+  font-family: "PriceDot";
+  src: url("/assets/fonts/price-dot.ttf") format("truetype");
+  font-weight: 100 900;
+  unicode-range: U+002E;
+}
+
+ul.meal-items li .content .top .price span,
+.drink-card .card-price span {
+  font-family: "PriceDot", "Elegante", sans-serif;
+}
+
+.food-menu-tab-content .meal-items { scroll-margin-top: 100px; }
+.food-menu-tab-content .meal-items li { cursor: pointer; }
+
+.meal-items .drink-name {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+.drink-card {
+  margin: auto;
+  width: min(400px, calc(100% - 24px));
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  text-align: center;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 16px;
+}
+.drink-card::backdrop { background: rgba(5, 20, 30, .75); }
+.drink-card img { display: block; width: 100%; height: min(300px, 45vh); object-fit: cover; }
+.drink-card img.logo { object-fit: contain; padding: 40px; }
+.drink-card h3 { color: #fff; margin: 18px 16px 8px; }
+.drink-card p { color: #fff; margin: 0 20px 12px; }
+.drink-card .card-price { display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; font-size: 26px; font-weight: 900; }
+.drink-card .close-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+}
+
+/* ---- Footer: orange block laid out horizontally ---- */
+footer > .container:first-child { max-width: 100%; padding: 0; }
+footer .footer-style-one { margin-left: 0; margin-right: 0; padding: 10px 4vw 40px; border-radius: 0; }
+footer .footer-style-one > .row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 0;
+  align-items: start;
+}
+footer .footer-style-one > .row > .footer-item {
+  width: auto;
+  max-width: none;
+  margin-top: 36px;
+  padding: 0 !important;
+  overflow-wrap: anywhere;
+}
+footer .f-item.contact .col-lg-5 { width: auto; text-align: left !important; }
+
+@media (max-width: 899px) {
+  footer .footer-style-one > .row > .footer-item:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  footer .footer-style-one > .row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+}
+@media (min-width: 1024px) {
+  .food-menu-tab-content .meal-items { scroll-margin-top: 140px; }
+}
+
+/* ---- Footer on phones: one tidy column, consistent sizes ---- */
+@media (max-width: 767px) {
+  footer .footer-style-one { padding: 8px 24px 28px; }
+  footer .footer-style-one > .row { grid-template-columns: minmax(0, 1fr); }
+  footer .footer-style-one > .row > .footer-item {
+    grid-column: 1;
+    margin-top: 0;
+    padding: 24px 0 !important;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+  }
+  footer .footer-style-one > .row > .footer-item:first-child { border-top: 0; }
+  footer .footer-style-one .widget-title { margin: 0 0 14px; padding: 0; font-size: 22px; line-height: 1.3; }
+  footer .footer-style-one p,
+  footer .footer-style-one a,
+  footer .footer-style-one label,
+  footer .footer-style-one input { font-size: 15px; line-height: 1.6; }
+  footer .footer-style-one p { margin-bottom: 0; }
+  footer .f-item.about .footer-social { display: flex; gap: 10px; margin-top: 16px; }
+  footer .f-item.about .footer-social li { margin: 0; }
+  footer .f-item.contact ul { margin: 0; }
+  footer .f-item.contact ul li { display: flex; align-items: center; margin: 0 0 12px; padding: 0; }
+  footer .f-item.contact ul li:last-child { margin-bottom: 0; }
+  footer .f-item.contact .col-lg-5 { flex: 1; min-width: 0; margin: 0; padding: 0; }
+  footer .f-item.contact .col-lg-5 p,
+  footer .f-item.contact .col-lg-5 a { margin: 0 !important; padding: 0 !important; text-indent: 0; }
+  footer .f-item.contact .icon { flex: none; margin: 0 12px 0 0; }
+  footer .f-item.contact .icon { width: auto; }
+  footer .f-item.contact .icon i { margin: 0 !important; }
+  footer .f-item.contact li:last-child .icon { display: none; }
+  footer .f-item.contact li:last-child a { display: flex; align-items: center; }
+  footer .f-item.contact li:last-child a i { margin-right: 12px !important; }
+  footer .footer-style-one form { margin-top: 12px; }
+}
+
+/* ---- Menu list: descriptions appear in the drink card only ---- */
+.food-menu-tab-content .meal-items li .content .bottom { display: none; }
+.food-menu-tab-content .meal-items li .content .top { margin-bottom: 0; }
+@media (min-width: 992px) { .food-menu-tab-content .meal-items li + li { margin-top: 20px; } }
+.drink-card img:not(.logo) { height: auto; aspect-ratio: 4 / 5; max-height: 55vh; }

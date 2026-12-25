@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import SocialShare from '../social/SocialShare';
 import FooterNewsLetter from '../form/FooterNewsLetter';
 
@@ -14,28 +13,6 @@ const FooterRowContent = () => {
                         </p>
                         <ul className="footer-social">
                             <SocialShare />
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="col-lg-3 col-md-6 mt-50 footer-item pl-50 pl-md-15 pl-xs-15">
-                    <div className="f-item link">
-                        <h4 className="widget-title">Explore</h4>
-                        <ul>
-                            <li><Link href="/">Home </Link></li>
-                            
-                            <li><Link href="/food-menu">Menu </Link></li>
-
-                            {/* <li>
-                                <Link href="/about-us">Company Profile</Link>
-                            </li> */}
-                            <li>
-                                <Link href="/about-us">About</Link>
-                            </li>
-
-                            <li>
-                                <Link href="/contact">Contact</Link>
-                            </li>
                         </ul>
                     </div>
                 </div>
